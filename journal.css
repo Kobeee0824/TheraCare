@@ -1,0 +1,269 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(145deg, #e0f0ff, #f5f9ff);
+    color: #1a2b4c;
+  }
+  
+  .container {
+    display: flex;
+    min-height: 100vh;
+  }
+  
+  .sidebar {
+    width: 220px;
+    background: #ffffff;
+    padding: 20px;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .sidebar h2 {
+    color: #1a2b4c;
+    margin-bottom: 20px;
+    font-size: 24px;
+    font-weight: 700;
+    text-align: center;
+  }
+  
+  .sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  .sidebar ul li {
+    margin-bottom: 16px;
+  }
+  
+  .sidebar ul li a {
+    display: block;
+    padding: 10px 16px;
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    border-radius: 8px;
+    transition: background 0.3s;
+  }
+  
+  .sidebar ul li a:hover {
+    background-color: #f0f4ff;
+    color: #1a2b4c;
+  }
+  
+  .main-content {
+    flex: 1;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .journal-box {
+    background-color: white;
+    padding: 24px 32px;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    margin-bottom: 30px;
+    animation: fadeIn 0.5s ease-in-out;
+  }
+  
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translateY(10px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+  
+  .add-journal-btn {
+    background-color: #1a2b4c;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: background-color 0.3s ease;
+    align-self: flex-start;
+  }
+  
+  .add-journal-btn:hover {
+    background-color: #304d7e;
+  }
+  
+  .entries-container {
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  
+  .journal-entry {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+    border-left: 5px solid #5fcf80;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  .journal-entry:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
+  }
+  
+  .journal-entry h3 {
+    margin: 0 0 8px;
+    font-size: 1.1rem;
+  }
+  
+  .journal-entry p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #333;
+  }
+  
+  .entry-actions {
+    margin-top: 16px;
+    display: flex;
+    gap: 12px;
+  }
+  
+  .entry-actions button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    background-color: #e2e8f0;
+    color: #1a2b4c;
+    transition: background 0.2s ease;
+  }
+  
+  .entry-actions button:hover {
+    background-color: #cbd5e0;
+  }
+  
+  /* Modal */
+  .modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(0, 0, 0, 0.4);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: fadeIn 0.4s ease-in-out;
+  }
+  
+  .modal-content {
+    background-color: white;
+    padding: 32px;
+    border-radius: 16px;
+    width: 95%;
+    max-width: 600px;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+    animation: slideUp 0.3s ease-out;
+  }
+  
+  @keyframes slideUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  
+  .modal-label {
+    display: block;
+    margin-top: 1rem;
+    font-weight: 600;
+  }
+  
+  .modal-input,
+  .modal-textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+  }
+  
+  .modal-textarea {
+    height: 150px;
+    resize: vertical;
+  }
+  
+  .modal-buttons {
+    margin-top: 24px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+  }
+  
+  .btn-save {
+    background-color: #1a2b4c;
+    color: white;
+  }
+  
+  .btn-cancel {
+    background-color: #ccc;
+    color: #333;
+  }
+  
+  .btn-save,
+  .btn-cancel {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  
+  .btn-save:hover {
+    background-color: #2f4c7e;
+  }
+  
+  .btn-cancel:hover {
+    background-color: #b0b0b0;
+  }
+  
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .container {
+      flex-direction: column;
+    }
+  
+    .sidebar {
+      width: 100%;
+      box-shadow: none;
+      border-bottom: 1px solid #ddd;
+    }
+  
+    .entries-container {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .entry-snippet {
+    color: #555;
+    max-height: 4.5em;
+    overflow: hidden;
+  }
+
+  .entry-snippet {
+    color: #555;
+    max-height: 4.5em;
+    overflow: hidden;
+  }
+  
+  .entry-body-full {
+    display: none; /* remains hidden; only used for SweetAlert */
+  }
+  
+  
+  
+  
+  

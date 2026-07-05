@@ -1,0 +1,172 @@
+body {
+  font-family: 'Roboto', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.hamburger-icon {
+  transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+}
+
+.rotate-90 {
+  transform: rotate(90deg);
+}
+
+#mobile-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 4px;
+  background-color: white;
+  width: fit-content;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.5rem;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease-out;
+}
+
+.bg-sky-100 {
+  background-color: #e0f7fa;
+}
+
+.bg-blue-900 {
+  background-color: #1e3a8a;
+}
+
+.text-blue-900 {
+  color: #1e3a8a;
+}
+
+.text-red-600 {
+  color: #f56565;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Sidebar animation is removed, so no need for slideInLeft or animate-slide-in-left */
+@keyframes slideBlueIn {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideContentIn {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.animate-blue-bar {
+  animation: slideBlueIn 0.5s ease-out forwards;
+}
+
+.animate-sidebar-content {
+  animation: slideContentIn 0.5s ease-out 0.4s forwards; /* This is also optional */
+}
+
+/* Chat icon styles */
+#chat-icon {
+  position: fixed;
+  bottom: 80px; /* Adjust this value to give some space above the footer */
+  left: 4%;
+  z-index: 1000; /* Ensure it stays above other elements */
+  transition: opacity 0.3s ease;
+}
+
+#chat-icon.stick-above-footer {
+  position: absolute !important;
+  bottom: 120px; /* Adjust if needed */
+}
+body, html {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+ /* Hover animation for service cards */
+ .service-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+  transform: scale(1.05); /* Slightly scale the card */
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* Add a subtle shadow */
+}
+
+/* Animation on button click (using the button in the card) */
+.service-card button {
+  transition: transform 0.3s ease;
+}
+
+.service-card button:active {
+  transform: scale(0.95); /* Slightly shrink the button when clicked */
+}
+
+/*floating user icon */
+.floating-username {
+  position: fixed !important;
+  top: 16px !important;
+  right: 16px !important;
+  background: linear-gradient(135deg, rgba(78, 115, 223, 0.4), rgba(30, 58, 138, 0.4)) !important; /* More transparent gradient */
+  border-radius: 50px !important; /* Slightly more elongated shape */
+  padding: 12px 16px !important; /* Adds more space around the icon */
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important; /* Much lighter shadow */
+  z-index: 9999 !important;
+  transition: all 0.3s ease-in-out !important; /* Smooth animation for all properties */
+  color: white !important;
+  font-weight: 500 !important;
+  min-width: 100px !important;
+  min-height: 40px !important;
+  opacity: 0.4 !important; /* Much more transparent by default */
+  backdrop-filter: blur(3px) !important; /* Lighter blur effect */
+  cursor: pointer !important; /* Make it clear it's clickable */
+  -webkit-tap-highlight-color: rgba(78, 115, 223, 0.3) !important; /* iOS tap highlight */
+  touch-action: manipulation !important; /* Improve touch responsiveness */
+}
+
+.floating-username:hover,
+.floating-username:active,
+.floating-username.active {
+  transform: scale(1.05) !important; /* Slightly enlarge on hover */
+  opacity: 1 !important; /* Fully opaque on hover */
+  background: linear-gradient(135deg, #4e73df, #1e3a8a) !important; /* Full opacity gradient on hover */
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3) !important; /* Stronger shadow on hover */
+  backdrop-filter: blur(0px) !important; /* Remove blur on hover for crisp appearance */
+}
+
+/* Ensure body doesn't interfere with fixed positioning */
+body {
+  position: relative !important;
+}
+
+.user-icon {
+  width: 36px; /* Slightly smaller for a more refined look */
+  height: 36px;
+  border-radius: 50%; /* Circular avatar */
+  object-fit: cover;
+  margin-right: 12px; /* Space between icon and username */
+  border: 2px solid white; /* Optional: adds a border around the avatar */
+}
+
+.username {
+  font-size: 16px;
+  font-weight: 600; /* Slightly bolder text */
+  color: white;
+  text-transform: capitalize; /* Capitalizes the first letter of the name */
+  letter-spacing: 0.5px;
+}

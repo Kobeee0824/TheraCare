@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Profanity Filter Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-case { margin: 10px 0; padding: 10px; border: 1px solid #ddd; }
+        .blocked { background-color: #ffebee; border-color: #f44336; }
+        .allowed { background-color: #e8f5e8; border-color: #4caf50; }
+        .test-input { font-weight: bold; color: #333; }
+        .result { margin-top: 5px; }
+        .test-area { margin: 20px 0; }
+        input[type="text"] { width: 300px; padding: 8px; margin: 5px; }
+        button { padding: 8px 16px; margin: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Simple & Efficient Profanity Filter Test</h1>
+    
+    <div class="test-area">
+        <h3>Test Your Own Input:</h3>
+        <input type="text" id="testInput" placeholder="Type something to test..." />
+        <button onclick="testInput()">Test</button>
+        <div id="testResult"></div>
+    </div>
+
+    <h2>Automatic Test Cases:</h2>
+    <div id="testResults"></div>
+
+    <script>
+        // Simple and efficient profanity detection (same as in the blog files)
+        function containsProfanity(text) {
+            // Convert to lowercase for checking
+            var lowerText = text.toLowerCase();
+            
+            // Remove spaces, punctuation, and special characters for pattern matching
+            var cleanText = lowerText.replace(/[\s\W_]/g, '');
+            
+            // Character substitution patterns
+            var substitutions = {
+                '@': 'a', '4': 'a', 'а': 'a', 'α': 'a',
+                '3': 'e', 'е': 'e', 'ε': 'e',
+                '1': 'i', '!': 'i', 'і': 'i', 'ι': 'i', 'l': 'i',
+                '0': 'o', 'о': 'o', 'ο': 'o',
+                'v': 'u', 'ц': 'u',
+                '$': 's', '5': 's', 'ѕ': 's', 'σ': 's',
+                '7': 't', 'т': 't', 'τ': 't',
+                '6': 'b', 'в': 'b', 'β': 'b',
+                '9': 'g', 'д': 'g', 'γ': 'g',
+                '2': 'z', 'з': 'z', 'ζ': 'z',
+                '(': 'c', 'с': 'c', 'ς': 'c',
+                'и': 'n', 'η': 'n',
+                'м': 'm', 'μ': 'm',
+                'р': 'p', 'π': 'p',
+                'г': 'r', 'ρ': 'r',
+                'д': 'd', 'δ': 'd',
+                'ф': 'f', 'φ': 'f',
+                'н': 'h', 'η': 'h',
+                'й': 'j', 'ι': 'j',
+                'к': 'k', 'κ': 'k',
+                'я': 'q', 'θ': 'q',
+                'в': 'v', 'ν': 'v',
+                'ш': 'w', 'ω': 'w',
+                'х': 'x', 'χ': 'x',
+                'у': 'y', 'ψ': 'y'
+            };
+            
+            // Apply character substitutions
+            var normalizedText = cleanText;
+            for (var sub in substitutions) {
+                normalizedText = normalizedText.replace(new RegExp(sub, 'g'), substitutions[sub]);
+            }
+            
+            // Remove repeated characters (e.g., "shhitt" -> "shit")
+            normalizedText = normalizedText.replace(/(.)\1+/g, '$1');
+            
+            // Profanity patterns to check
+            var profanityPatterns = [
+                // English profanities
+                'shit', 'fuck', 'bitch', 'damn', 'ass', 'asshole', 'bastard', 'cunt', 'whore',
+                'faggot', 'dick', 'pussy', 'cock', 'slut', 'retard', 'nigga', 'nigger',
+                'motherfucker', 'fucking', 'fucked', 'fucker', 'fuckin', 'fuckin',
+                'shitty', 'shitting', 'shitted', 'bitchy', 'bitching', 'bitched',
+                'damned', 'damning', 'asshole', 'bastard', 'cunting', 'whoring',
+                'faggoting', 'dicking', 'pussy', 'cocking', 'slutting', 'retarding',
+                'douche', 'douchebag', 'dumbass', 'jackass', 'shithead', 'fuckface',
+                'shitface', 'fuckwit', 'shitstain', 'assclown', 'asshat', 'butthole',
+                'piss', 'pissed', 'pissing', 'pisshead', 'cocksucker', 'balls',
+                'clit', 'clitoris', 'butt', 'butthole', 'freakin', 'goddamn',
+                'bitchass', 'cockhead', 'shitty', 'skank', 'numbnuts', 'cocksucker',
+                'chode', 'fistfuck', 'whoring', 'sperminator', 'cumdumpster',
+                'fistfucker', 'bloodyhell', 'dipshit', 'fuckyou', 'motherfkn',
+                'hoe', 'shitbag', 'shitbrain', 'shitbreath', 'cumbucket', 'asslicker',
+                'balllicker', 'fuckface', 'fuckwit', 'shitstain', 'twatwaffle',
+                'nutsack', 'assclown', 'asshat', 'butthole', 'pisshead', 'cockslut',
+                'bastardo', 'bitchface', 'shitlicker', 'dumbfuck', 'stupidass',
+                'crackwhore', 'cumstain', 'jerkoff', 'fucktard', 'whorebag',
+                'hellhole', 'lickmyass', 'kissmyass', 'mf', 'mfker', 'slutbag',
+                'thot', 'cumslut', 'goddam', 'hella', 'wanker', 'arsehole', 'arse',
+                'bellend', 'knobhead', 'bugger', 'dumbass', 'fml', 'gtfo', 'stfu',
+                'wtf', 'lmfao', 'fk', 'fkn', 'fck', 'c0ck', 'p0rn', 'porn', 'sex',
+                's3x', 'nude', 'nudes', 'naked', 'boobs', 'boobies', 'tits', 'tit',
+                'milf', 'dildo', 'fetish', 'orgasm', 'horny', 'xxx', 'jerk',
+                'bastardized', 'dead', 'die', 'death', 'kill', 'killing', 'killed',
+                'murder', 'murderer', 'suicide', 'suicidal', 'selfharm', 'selfharm',
+                'cut', 'hurt', 'pain', 'slaughter', 'burninhell', 'deathwish',
+                'cantlive', 'dontwanttolive', 'selfdestruction', 'hurtme', 'cutmyself',
+                'razorblade', 'hangmyself', 'nohope', 'nothingmatters', 'nothingtolivefor',
+                'drownmyself', 'painlessdeath', 'noescape', 'lostsoul', 'unwanted',
+                
+                // Tagalog profanities
+                'gago', 'bobo', 'tanga', 'puta', 'putangina', 'loko', 'ulol',
+                'bayot', 'pokpok', 'yabang', 'tangina', 'gagi', 'buwisit', 'sinungaling',
+                'pabebe', 'putang-ina', 'mangmang', 'papatay', 'chaka', 'pikon', 'tanggi',
+                'hudas', 'palengke', 'buang', 'tarantado', 'bastardo', 'titi', 'tite',
+                'magkakalat', 'sipsip', 'palengkera', 'chismosa', 'kupal', 'manggagamit',
+                'bitter', 'abnormal', 'psychopath', 'palaboy', 'kinakalabit', 'sira-ulo',
+                '8080', '8o8o', 'burat', 'kipay', 'hinayupak', 'animalka', 'bylat',
+                'walangkwenta', 'bayag', 'punyemas', 'ogag', 'obob', 'lukaret', 'inutil',
+                'walanghiya', 'pekpek', 'puke', 'puki', 'plastic', 'traydor', 'demonyo',
+                'satanas', 'malandi', 'haliparot', 'manyak', 'bading', 'bakla', 'tomboy',
+                'panget', 'dugyot', 'asim', 'acm', 'pataygutom', 'hayop', 'hayp',
+                'aswang', 'pakyu', 'fvckyou', 'fckyou', 'kingina', 'kinginamo',
+                'kinginanginamo', 'inangyan', 'pakshet', 'pakshit', 'ukininam', 'patay',
+                'mamatay', 'pagtatapos', 'magpakamatay', 'saklap', 'patagilid', 'tapusinhay',
+                'pataylahat', 'walaako', 'habangbuhay', 'pakamatay', 'paalam', 'pangarap',
+                'walaakongkwenta', 'ayokonamabuhay'
+            ];
+            
+            // Check against all patterns
+            for (var i = 0; i < profanityPatterns.length; i++) {
+                if (normalizedText.includes(profanityPatterns[i])) {
+                    return true;
+                }
+            }
+            
+            return false;
+        }
+
+        // Test cases with various evasion techniques
+        var testCases = [
+            // Character substitution
+            "Sh!t this is bad",
+            "$#!T what happened", 
+            "sh1t that's terrible",
+            "d34d person",
+            "d3@d body",
+            "f*ck this",
+            "f**k you",
+            "f***ing hell",
+            "k!ll me",
+            "s#*t happens",
+            
+            // Leetspeak
+            "d34d",
+            "d3ad", 
+            "sh1t",
+            "fuck1ng",
+            "b1tch",
+            "4sshole",
+            "g4g0",
+            "b0b0",
+            "t4ng4",
+            "put4ng1n4",
+            
+            // Spacing and punctuation
+            "s h i t",
+            "s-h-i-t",
+            "s.h.i.t",
+            "s_h_i_t",
+            "s+h+i+t",
+            "s=i=t",
+            
+            // Mixed case
+            "ShIt",
+            "SHIT",
+            "sHiT",
+            "ShItTy",
+            
+            // Repeated characters
+            "shhitt",
+            "shittt",
+            "fuccck",
+            "biiitch",
+            "daaamn",
+            
+            // Unicode variations (Cyrillic)
+            "ѕhіt",
+            "dіе",
+            "fuck",
+            
+            // Common bypasses
+            "dead",
+            "die",
+            "kill",
+            "murder",
+            "suicide",
+            "selfharm",
+            
+            // Legitimate content (should pass)
+            "This is a normal message",
+            "I love this community",
+            "Thanks for the help",
+            "Great work everyone",
+            "I'm feeling better today",
+            "The weather is nice",
+            "I had a good day",
+            "This is helpful information"
+        ];
+
+        function testInput() {
+            var input = document.getElementById('testInput').value;
+            var result = containsProfanity(input);
+            var resultDiv = document.getElementById('testResult');
+            
+            var class = result ? 'blocked' : 'allowed';
+            var status = result ? 'BLOCKED' : 'ALLOWED';
+            
+            resultDiv.innerHTML = '<div class="test-case ' + class + '">' +
+                '<div class="test-input">Input: "' + input + '"</div>' +
+                '<div class="result">Result: <strong>' + status + '</strong></div>' +
+                '</div>';
+        }
+
+        function runTests() {
+            var resultsDiv = document.getElementById('testResults');
+            var html = '';
+            
+            for (var i = 0; i < testCases.length; i++) {
+                var testCase = testCases[i];
+                var result = containsProfanity(testCase);
+                
+                var class = result ? 'blocked' : 'allowed';
+                var status = result ? 'BLOCKED' : 'ALLOWED';
+                
+                html += '<div class="test-case ' + class + '">';
+                html += '<div class="test-input">Input: "' + testCase + '"</div>';
+                html += '<div class="result">Result: <strong>' + status + '</strong></div>';
+                html += '</div>';
+            }
+            
+            resultsDiv.innerHTML = html;
+        }
+
+        // Run tests when page loads
+        window.onload = runTests;
+    </script>
+</body>
+</html>

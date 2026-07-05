@@ -1,0 +1,176 @@
+/* Centered modal overlay with darkened background */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.5); /* Dimmed background */
+  justify-content: center;
+  align-items: center;
+}
+
+/* Modal content styled with blue-900 theme and animation */
+.modal-content {
+  background-color: #E0F2FE; /* Tailwind blue-900 */
+  color: #ffffff;
+  padding: 30px;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+  animation: fadeInModal 0.3s ease-in-out;
+}
+
+/* Fade-in animation */
+@keyframes fadeInModal {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.modal h2 {
+  font-size: 24px;
+  margin-bottom: 20px;
+  text-align: center;
+  color: #1e3a8a;
+  
+}
+
+.modal-label {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 5px;
+  color: #1e3a8a;
+}
+
+.modal-input,
+.modal-textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #93c5fd;
+  border-radius: 5px;
+  background-color: #f1f5f9;
+  color: #000;
+}
+
+.modal-input:focus,
+.modal-textarea:focus {
+  border-color: #3b82f6;
+  outline: none;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.btn-save {
+  background-color: #2563eb; /* Blue-600 */
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.btn-save:hover {
+  background-color: #1d4ed8; /* Blue-700 */
+}
+
+.btn-cancel {
+  background-color: #ef4444; /* Red-500 */
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.btn-cancel:hover {
+  background-color: #dc2626; /* Red-600 */
+}
+
+/* Journal button and entry styles */
+.add-journal-btn {
+  display: block;
+  margin: 20px auto;
+  background: #1e3a8a; /* Blue-900 */
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.add-journal-btn:hover {
+  background: #1a3478; /* Slightly darker */
+}
+
+
+/* Prevent unnecessary stretching of short entries */
+.entries-container {
+  margin: 20px auto;
+  max-width: 800px;
+  padding: 0 20px;
+  display: block; /* Ensures block layout instead of flex or stretch */
+}
+
+.journal-entry {
+  background: #f9f9f9;
+  margin-bottom: 15px;
+  padding: 12px 15px;
+  border-radius: 8px;
+  border-left: 5px solid #1e3a8a;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
+  line-height: 1.4;
+
+  align-self: start; /* Prevent stretching in flex/grid layouts if used elsewhere */
+}
+
+.journal-box {
+  text-align: center;
+  margin-top: 40px;
+}
+
+
+/* Style for search bar */
+.search-bar {
+  display: flex;
+  justify-content: space-between; /* Distribute space between elements */
+  align-items: center;
+  width: 100%;
+}
+
+.search-input {
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  outline: none;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  max-width: 300px; /* Set a reasonable max-width */
+  width: auto; /* Let it resize but don't stretch */
+}
+
+
